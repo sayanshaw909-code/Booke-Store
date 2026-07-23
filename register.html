@@ -167,7 +167,7 @@
 
     <div class="signup-box">
         <h2>Create Account</h2>
-        <form action="#" method="POST">
+        <form action="register.php" method="POST">
             
             <div class="user-box">
                 <input type="text" id="fullname" name="fullname" required autocomplete="off">
@@ -198,12 +198,39 @@
                 Register
             </button>
 
+            <div id="error-message" style="color: #ff6b6b; margin-top: 15px; display: none;"></div>
+
             <div class="login-redirect">
                 Already have an account? <a href="login.html">Log In</a>
             </div>
             
         </form>
     </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const email = document.getElementById('email').value;
+            const errorDiv = document.getElementById('error-message');
+            
+            // Basic validation
+            if (password.length < 6) {
+                e.preventDefault();
+                errorDiv.textContent = 'Password must be at least 6 characters long';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                e.preventDefault();
+                errorDiv.textContent = 'Please enter a valid email address';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            errorDiv.style.display = 'none';
+        });
+    </script>
 
 </body>
 </html>
