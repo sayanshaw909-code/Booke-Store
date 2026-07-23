@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Neon Signup Page</title>
+    <style>
+        /* Modern Reset and Centering */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Container with Fixed Constraints */
+        .signup-box {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.65);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .signup-box h2 {
+            margin-bottom: 30px;
+            color: #fff;
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Input Wrapper Group */
+        .user-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        /* Floating Input Styling */
+        .user-box input {
+            width: 100%;
+            padding: 12px 0;
+            font-size: 1rem;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #607d8b;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        /* Interactive Floating Label */
+        .user-box label {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            font-size: 1rem;
+            color: #9e9e9e;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Label Animation Trigger on Focus / Validation */
+        .user-box input:focus ~ label,
+        .user-box input:valid ~ label {
+            top: -12px;
+            left: 0;
+            color: #00ff88; /* Fresh green theme accent for Registration */
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .user-box input:focus {
+            border-bottom-color: #00ff88;
+        }
+
+        /* Terms and Conditions Layout */
+        .terms-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #9e9e9e;
+        }
+
+        .terms-row input[type="checkbox"] {
+            cursor: pointer;
+            accent-color: #00ff88;
+        }
+
+        .terms-link {
+            color: #00ff88;
+            text-decoration: none;
+        }
+
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Modernized Neon Register Button */
+        .submit-btn {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 12px;
+            color: #00ff88;
+            background: transparent;
+            border: 2px solid #00ff88;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            margin-top: 30px;
+        }
+
+        /* Hover Glowing State */
+        .submit-btn:hover {
+            background: #00ff88;
+            color: #141e30;
+            border-color: #00ff88;
+            box-shadow: 0 0 8px #00ff88, 
+                        0 0 25px #00ff88, 
+                        0 0 50px #00ff88;
+        }
+
+        /* Redirect Link to Login Dashboard */
+        .login-redirect {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #9e9e9e;
+        }
+
+        .login-redirect a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .login-redirect a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-box">
+        <h2>Create Account</h2>
+        <form action="#" method="POST">
+            
+            <div class="user-box">
+                <input type="text" id="fullname" name="fullname" required autocomplete="off">
+                <label for="fullname">Full Name</label>
+            </div>
+
+            <div class="user-box">
+                <input type="email" id="email" name="email" required autocomplete="off">
+                <label for="email">Email Address</label>
+            </div>
+            
+            <div class="user-box">
+                <input type="text" id="username" name="username" required autocomplete="off">
+                <label for="username">Username</label>
+            </div>
+            
+            <div class="user-box">
+                <input type="password" id="password" name="password" required>
+                <label for="password">Password</label>
+            </div>
+
+            <div class="terms-row">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">I agree to the <a href="#" class="terms-link">Terms & Conditions</a></label>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Register
+            </button>
+
+            <div class="login-redirect">
+                Already have an account? <a href="login.html">Log In</a>
+            </div>
+            
+        </form>
+    </div>
+
+</body>
+</html>
